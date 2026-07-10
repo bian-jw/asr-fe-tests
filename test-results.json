@@ -1,0 +1,128 @@
+{
+  "config": {
+    "argv": [],
+    "configFile": "/opt/test/playwright.config.js",
+    "rootDir": "/opt/test",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/opt/test/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/opt/test",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 50000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "3way",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "startmeeting.test.js",
+      "file": "startmeeting.test.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "开始会议",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 78,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 90230,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "🚀 全局启动 Electron...\n"
+                    },
+                    {
+                      "text": "总结二维码截图已保存到 test-results/qr-debug.png,请检查\n"
+                    },
+                    {
+                      "text": "总结二维码截图已保存到 test-results/qrDoc-debug.png,请检查\n"
+                    },
+                    {
+                      "text": "🔄 已重置路由到初始页面\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-07-10T03:28:19.796Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c42e715530ac56399083-b7c542c5bbd81553ee48",
+          "file": "startmeeting.test.js",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-10T03:28:17.566Z",
+    "duration": 94126.45300000906,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
