@@ -21,10 +21,84 @@ test.afterEach(async ({ electronApp }) => {
   }
 });
 
-test('开始会议', async ({ electronApp }) => {
-    test.setTimeout(300000);
-    
+test('第一个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
   const window = electronApp.mainWindow;
   const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingTemplate();
-    });
+  await templatePage.startmeetingFirst();
+});
+
+
+
+
+test('第二个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingSecond();
+});
+
+
+test('第三个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingThird();
+});
+
+
+test('第四个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingForth();
+});
+
+
+test('第五个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingFive();
+});
+
+
+test('第六个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingSix();
+});
+
+test('第七个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingSeven();
+});
+
+
+test('第八个模板开始会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingEight();
+});
+
+
+
+test('开始local会议', async ({ electronApp }) => {
+  test.setTimeout(300000);
+
+  const window = electronApp.mainWindow;
+  const templatePage = new TemplateSettingsPage(window);
+  await templatePage.startmeetingLocal();
+});

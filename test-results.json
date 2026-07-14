@@ -67,7 +67,7 @@
       "line": 0,
       "specs": [
         {
-          "title": "开始会议",
+          "title": "开始local会议",
           "ok": true,
           "tags": [],
           "tests": [
@@ -79,10 +79,10 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 78,
+                  "workerIndex": 16,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 90230,
+                  "duration": 90497,
                   "errors": [],
                   "stdout": [
                     {
@@ -92,7 +92,7 @@
                       "text": "总结二维码截图已保存到 test-results/qr-debug.png,请检查\n"
                     },
                     {
-                      "text": "总结二维码截图已保存到 test-results/qrDoc-debug.png,请检查\n"
+                      "text": "原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查\n"
                     },
                     {
                       "text": "🔄 已重置路由到初始页面\n"
@@ -100,7 +100,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-07-10T03:28:19.796Z",
+                  "startTime": "2026-07-13T07:56:14.081Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -108,9 +108,9 @@
               "status": "expected"
             }
           ],
-          "id": "c42e715530ac56399083-b7c542c5bbd81553ee48",
+          "id": "c42e715530ac56399083-ccf2905a65d91d235bcc",
           "file": "startmeeting.test.js",
-          "line": 24,
+          "line": 98,
           "column": 1
         }
       ]
@@ -118,8 +118,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-07-10T03:28:17.566Z",
-    "duration": 94126.45300000906,
+    "startTime": "2026-07-13T07:56:11.652Z",
+    "duration": 94818.30500000715,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,
