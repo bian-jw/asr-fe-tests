@@ -14,6 +14,6 @@ module.exports = defineConfig({
 	//失败时自动截图、录像，并在 test-results/ 下生成资料 not yet  use
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    trace: 'on-first-retry',      // 失败重试时收集追踪
+    trace: 'off',                    // 改为 off，由 fixtures.js 手动管理 tracing
   },
 });

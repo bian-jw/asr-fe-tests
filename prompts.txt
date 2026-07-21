@@ -1,0 +1,71 @@
+请使用 Playwright 的 Page Object 模式（POM）为我的编写一个测试脚本，用于删除页面上的第一个会议记录。
+具体要求如下：
+1.在TemplateSettingsPage.js中编写一个删除面上的第一个会议记录的方法，
+逻辑步骤：点击第一个会议卡片的“删除图标”（垃圾桶图标） -> 二次确认弹窗（点击确认） -> 断言该会议卡片已从页面列表中消失，且断言提示："记录已删除"。
+2.在summary.test.js中编写该测试用例，导航到总结页面，实例化TemplateSettingsPage类，调用上述方法。
+3. 使用 async/await，上下代码风格对齐，保证代码的可维护性。
+4.原先已有的代码不要有任何改动！！
+
+
+
+请使用 Playwright 的 Page Object 模式（POM）为我的编写一个测试脚本
+具体要求如下：
+1.在TemplateSettingsPage.js中编写一个方法，
+逻辑步骤：点击开始会议（getByRole('menuitem', { name: 'video-camera 开始/结束' })）后，10s后断开机器无线网，等待弹出‘结束-网络连接异常’弹窗，该弹窗里还有‘总结’，‘结束并删除’，‘重新连接’的button,等待3秒连上机器无线网，点击重新连接，
+等机器的无线网真的连上了，再点击‘重新连接’，等待提示‘网络重连成功’，断言这个提示‘网络重连成功’
+2.startmeeting.test.js添加该测试用例，实例化TemplateSettingsPage类，调用上述方法。
+3. 使用 async/await，上下代码风格对齐，保证代码的可维护性。
+4.原先已有的代码不要有任何改动！！
+
+需要在testNetworkReconnect里再增加一些逻辑：在前面第一次提示‘网络重连成功’后5秒后再次断网，这次超过15秒再联网，后续步骤和第一次的一样
+
+需要在testNetworkReconnect里再增加一些逻辑：在断言提示‘网络重连成功’后再断言会议中的ASR是否正常
+断言方式就现在的即可，现在需要在testNetworkReconnect里再增加一些逻辑：
+1.第二次断网再断言后，再加上总结会议纪要的逻辑，具体是：点结束-总结-我已阅读-确认总结-打开会议总结-生成二维码，具体可以参考startmeetingFirst方法
+2.从开始会议时开始，在会议中获取所有匹配的ASR文本元素，拼接起来，这样就得到了完整的ASR文本，先打印出来给我看看
+4.原先已有的代码不要有任何改动！！
+
+在startmeetingFirst方法里也加上这个逻辑：从开始会议时开始，在会议中获取所有匹配的ASR文本元素，拼接起来，这样就得到了完整的ASR文本，先打印出来给我看看，注意这个startmeetingFirst网络一直正常，
+且将完整的ASR文本里去除以下字符，如果有的话：未收到视频流 结 束 字幕设置 声纹设置 语音控制 智能问答 开启字幕模式 第一字幕 中文 第二字幕 日语 英语 中文 日语 韩语 法语 俄语 德语 关闭 发言人匹配阈值 阈值越高，发言人身份识别更加精准，但更容易拒认发言人名称。 阈值越低，越容易匹配到发言人名称，但更容易匹配不相关名称。结束 未经过您的授权，确认结束后，本次记录将自动删除。 总 结 结束并删除 取 消 网络重连成功 总结 请选择总结类型： app-3AzRmwdcrLkuoiSVCXVqtmrq 中欧 系统会应用总结模板进行内容总结 确认总结 取消总结 用户协议 app-3AzRmwdcrLkuoiSVCXVqtmrq app-K0JcukgkVjYbJuk1irh00XqE 中欧 南大 浙大医学院 交大 交大安泰通用 交大安泰研讨 yingwen通用 yingwen研讨 声画融合
+
+
+请使用 Playwright 的 Page Object 模式（POM）为我的编写一个测试脚本
+具体要求如下：
+1.在TemplateSettingsPage.js中编写一个方法，
+逻辑步骤：点击开始会议（getByRole('menuitem', { name: 'video-camera 开始/结束' })）后，10s后断开机器无线网，等待弹出‘结束-网络连接异常’弹窗，该弹窗里还有‘总结’，‘结束并删除’，‘重新连接’的button,
+点击重新连接的button,,等一会断言getByText('网络重连失败')，再点击结束-总结-我已阅读-确认总结，这一段可以参考testNetworkReconnect里的，等待会议总结卡片从总结中消失，出现getByRole('heading', { name: 'warning 总结失败' })
+再打开无线网络，等网络真的连上了再点getByRole('button', { name: '重新总结' })，再点getByRole('button', { name: '确 认' }).然后继续打开会议总结-生成二维码-保存二维码，参考startmeetingFirst方法
+2.startmeeting.test.js添加该测试用例，实例化TemplateSettingsPage类，调用上述方法。
+3. 使用 async/await，上下代码风格对齐，保证代码的可维护性。
+4.原先已有的代码不要有任何改动！！
+
+
+请使用 Playwright 的 Page Object 模式（POM）为我的编写一个测试脚本
+具体要求如下：
+1.在TemplateSettingsPage.js中编写一个方法，
+逻辑步骤：local会议，开会会议10秒后断网，等待一段时间不会出现‘结束-网络连接异常’弹窗，断言这个。因为local会议无需网络。local会议开会参考startmeetingLocal方法
+2.startmeeting.test.js添加该测试用例，实例化TemplateSettingsPage类，调用上述方法。
+3. 使用 async/await，上下代码风格对齐，保证代码的可维护性。
+4.原先已有的代码不要有任何改动！！
+
+
+请使用 Playwright 的 Page Object 模式（POM）为我编写一个测试脚本
+具体要求如下：
+1.在TemplateSettingsPage.js中编写一个方法，
+逻辑步骤：导航到总结页面，点击第一个卡片上的重新总结按钮，点击确认按钮（ await page.getByRole('button', { name: '重新总结' }).first().click();
+  await page.getByRole('button', { name: '确 认' }).click();），此时断开无线网，智能等待第一个卡片出现总结中，再智能等待出现总结失败（需要刷新当前总结页面）
+2.startmeeting.test.js添加该测试用例，实例化TemplateSettingsPage类，调用上述方法。
+3. 使用 async/await，上下代码风格对齐，保证代码的可维护性。
+4.原先已有的代码不要有任何改动！！
+
+1.在TemplateSettingsPage.js中编写一个方法，
+逻辑步骤：导航到总结页面，点击第一个卡片上的重新总结按钮，点击确认按钮（ await page.getByRole('button', { name: '重新总结' }).first().click();
+  await page.getByRole('button', { name: '确 认' }).click();），此时断开无线网，2秒后打开网络，智能等待第一个卡片出现总结中，再智能等待出现总结成功
+2.startmeeting.test.js添加该测试用例，实例化TemplateSettingsPage类，调用上述方法。
+
+
+1.在TemplateSettingsPage.js中编写一个方法，
+逻辑步骤：点击开始会议（getByRole('menuitem', { name: 'video-camera 开始/结束' })）后，10s后断开机器无线网，等待弹出‘结束-网络连接异常’弹窗，该弹窗里还有‘总结’，‘结束并删除’，‘重新连接’的button,
+点击重新连接的button,,等一会断言getByText('网络重连失败')，再点击结束-总结-我已阅读-确认总结，这一段可以参考testNetworkReconnect里的，等待会议总结卡片从总结中消失，出现getByRole('heading', { name: 'warning 总结失败' })
+再打开无线网络，等网络真的连上了再点getByRole('button', { name: '重新总结' })，再点getByRole('button', { name: '确 认' }).智能等待第一个卡片出现getByRole('progressbar').locator('div').filter({ hasText: /0%/ })时断开无线网2秒，再智能等待出现总结失败（需要刷新当前总结页面）
+2.startmeeting.test.js添加该测试用例，实例化TemplateSettingsPage类，调用上述方法。
