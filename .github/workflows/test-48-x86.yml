@@ -1,0 +1,53 @@
+name: Playwright Electron Tests (48 x86 全量)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, "${{ matrix.runner }}"]
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        runner:
+          - asr-x86-01
+          - asr-x86-02
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 获取有线 MAC 地址
+        id: get-mac
+        run: |
+          MAC=$(ip addr show | grep -E 'enp|eth' | grep link/ether | grep -v wlan | awk '{print $2; exit}' | tr ':' '-')
+          if [ -z "$MAC" ]; then
+            MAC="unknown-mac"
+          fi
+          echo "WIRED_MAC=$MAC" >> $GITHUB_ENV
+          echo "检测到有线 MAC: $MAC"
+
+      - name: 安装项目依赖
+        run: npm ci
+
+      - name: 安装 Chromium
+        run: npx playwright install chromium
+
+      - name: 执行 Playwright 测试（全量，不分片）
+        run: npx playwright test
+        env:
+          DISPLAY: ":0"
+
+      - name: 上传测试报告
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.runner }}-${{ env.WIRED_MAC }}
+          path: playwright-report
+          if-no-files-found: warn
