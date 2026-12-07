@@ -7,7 +7,7 @@ let test = base.extend({
     async ({}, use) => {
       console.log('🚀 全局启动 Electron...');
       const app = await electron.launch({
-	      executablePath: '/home/nvidia/.local/share/asr-fe/asr-fe',
+	      executablePath: '/home/pc/.local/share/asr-fe/asr-fe',
 	      recordVideo: { dir: './test-results/videos' }
       });
       const window = await app.firstWindow();
