@@ -10,10 +10,30 @@ let test = base.extend({
 	      executablePath: '/home/pc/.local/share/asr-fe/asr-fe',
 	      recordVideo: { dir: './test-results/videos' }
       });
+//       const window = await app.firstWindow();                                                                       
+//   //网络空闲指的就是：浏览器在一段时间内（比如 500 毫秒）不再发出任何新的网络请求，说明页面需要的数据基本都加载完了，界面也应该渲染出来了。
+// //      await window.waitForLoadState('networkidle');
+//       await window.waitForLoadState('domcontentloaded');
+
+
+      // 观察后续有没有新窗口出现
+      app.on('window', (w) => console.log('新窗口出现, URL =', JSON.stringify(w.url())));
+
       const window = await app.firstWindow();
-  //网络空闲指的就是：浏览器在一段时间内（比如 500 毫秒）不再发出任何新的网络请求，说明页面需要的数据基本都加载完了，界面也应该渲染出来了。
-//      await window.waitForLoadState('networkidle');
-      await window.waitForLoadState('domcontentloaded');
+      console.log('firstWindow URL =', JSON.stringify(window.url()));
+
+      // 每 1.5 秒打印一次所有窗口，共 15 秒
+      for (let i = 0; i < 10; i++) {
+        await new Promise(r => setTimeout(r, 1500));
+        console.log(`t=${(i + 1) * 1.5}s 窗口数=${app.windows().length}`,
+          'URLs=', app.windows().map(w => JSON.stringify(w.url())).join(' | '));
+      }
+
+      // 截图，看 Playwright 眼里这个窗口到底是什么样
+      await window.screenshot({ path: 'test-results/debug-window.png' });
+
+
+      
 
 
       // 将 window 挂在 app 上，方便测试里直接用

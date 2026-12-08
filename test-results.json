@@ -1,8 +1,13 @@
 {
   "config": {
-    "argv": [],
-    "configFile": "/opt/test/playwright.config.js",
-    "rootDir": "/opt/test",
+    "argv": [
+      "/usr/bin/node",
+      "/home/nvidia/asr-fe-tests/node_modules/.bin/playwright",
+      "test",
+      "startmeeting.test.js"
+    ],
+    "configFile": "/home/nvidia/asr-fe-tests/playwright.config.js",
+    "rootDir": "/home/nvidia/asr-fe-tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -18,7 +23,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/opt/test/test-results",
+        "outputDir": "/home/nvidia/asr-fe-tests/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -26,7 +31,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/opt/test",
+        "testDir": "/home/nvidia/asr-fe-tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -54,7 +59,7 @@
     "shard": null,
     "tags": [],
     "updateSnapshots": "missing",
-    "updateSourceMethod": "3way",
+    "updateSourceMethod": "patch",
     "version": "1.61.1",
     "workers": 1,
     "webServer": null
@@ -67,48 +72,40 @@
       "line": 0,
       "specs": [
         {
-          "title": "第一次总结听悟网络波动",
+          "title": "第一个模板开始会议",
           "ok": false,
           "tags": [],
           "tests": [
             {
-              "timeout": 300000,
+              "timeout": 50000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "",
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 7,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 84964,
+                  "duration": 10,
                   "error": {
-                    "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '音频 音频文档' })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"download-option option-delayed\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"-1\" class=\"ant-modal-wrap\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"-1\" class=\"ant-modal-wrap\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n",
-                    "stack": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '音频 音频文档' })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"download-option option-delayed\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"-1\" class=\"ant-modal-wrap\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"-1\" class=\"ant-modal-wrap\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n    at TemplateSettingsPage.testMeetingNetworkbad (/opt/test/pages/TemplateSettingsPage.js:1367:64)\n    at /opt/test/startmeeting.test.js:166:3",
+                    "message": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n",
+                    "stack": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\n    at Object.base.extend.electronApp.scope (/home/nvidia/asr-fe-tests/fixtures.js:33:20)",
                     "location": {
-                      "file": "/opt/test/pages/TemplateSettingsPage.js",
-                      "column": 64,
-                      "line": 1367
+                      "file": "/home/nvidia/asr-fe-tests/fixtures.js",
+                      "column": 20,
+                      "line": 33
                     },
-                    "snippet": "\u001b[90m   at \u001b[39mpages/TemplateSettingsPage.js:1367\n\n\u001b[0m \u001b[90m 1365 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mlocator(\u001b[32m'div:nth-child(2) > .page-container > div > div > div > .anticon > svg'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 1366 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'原文 文本文档'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1367 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'音频 音频文档'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m      |\u001b[39m                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1368 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'确认下载'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 1369 |\u001b[39m     \u001b[90m// const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整\u001b[39m\n \u001b[90m 1370 |\u001b[39m     \u001b[36mconst\u001b[39m qrElementDoc \u001b[33m=\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'手机扫码下载资源'\u001b[39m })\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m)\u001b[0m"
+                    "snippet": "\u001b[90m   at \u001b[39mfixtures.js:33\n\n\u001b[0m \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[90m// 截图，看 Playwright 眼里这个窗口到底是什么样\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       \u001b[36mawait\u001b[39m window\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/debug-window.png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m\n \u001b[90m 35 |\u001b[39m\n \u001b[90m 36 |\u001b[39m       \u001b[0m"
                   },
                   "errors": [
                     {
                       "location": {
-                        "file": "/opt/test/pages/TemplateSettingsPage.js",
-                        "column": 64,
-                        "line": 1367
+                        "file": "/home/nvidia/asr-fe-tests/fixtures.js",
+                        "column": 20,
+                        "line": 33
                       },
-                      "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '音频 音频文档' })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"download-option option-delayed\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"-1\" class=\"ant-modal-wrap\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"-1\" class=\"ant-modal-wrap\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n\n\u001b[90m   at \u001b[39mpages/TemplateSettingsPage.js:1367\n\n\u001b[0m \u001b[90m 1365 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mlocator(\u001b[32m'div:nth-child(2) > .page-container > div > div > div > .anticon > svg'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 1366 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'原文 文本文档'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1367 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'音频 音频文档'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m      |\u001b[39m                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1368 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'确认下载'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 1369 |\u001b[39m     \u001b[90m// const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整\u001b[39m\n \u001b[90m 1370 |\u001b[39m     \u001b[36mconst\u001b[39m qrElementDoc \u001b[33m=\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'手机扫码下载资源'\u001b[39m })\u001b[33m.\u001b[39mlocator(\u001b[32m'img'\u001b[39m)\u001b[0m\n\u001b[2m    at TemplateSettingsPage.testMeetingNetworkbad (/opt/test/pages/TemplateSettingsPage.js:1367:64)\u001b[22m\n\u001b[2m    at /opt/test/startmeeting.test.js:166:3\u001b[22m"
-                    },
-                    {
-                      "location": {
-                        "file": "/opt/test/fixtures.js",
-                        "column": 27,
-                        "line": 61
-                      },
-                      "message": "Error: tracing.stop: ENOENT: no such file or directory, open '/tmp/playwright-artifacts-0TE52m/resources/page@75cab1c8633242384d4afe654c1ad538-1784616212949.jpeg'\n\n\u001b[90m   at \u001b[39mfixtures.js:61\n\n\u001b[0m \u001b[90m 59 |\u001b[39m     \u001b[36mconst\u001b[39m cleanTitle \u001b[33m=\u001b[39m testInfo\u001b[33m.\u001b[39mtitle\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'_'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 60 |\u001b[39m     \u001b[36mconst\u001b[39m tracePath \u001b[33m=\u001b[39m \u001b[32m`test-results/trace-${cleanTitle}-${timestamp}.zip`\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 61 |\u001b[39m     \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mtracing\u001b[33m.\u001b[39mstop({ path\u001b[33m:\u001b[39m tracePath })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 62 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`📝 Trace 已保存: ${tracePath}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m     \n \u001b[90m 64 |\u001b[39m     \u001b[90m// 为下一个用例重新启动 tracing\u001b[39m\u001b[0m\n\u001b[2m    at /opt/test/fixtures.js:61:27\u001b[22m"
+                      "message": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\n\n\u001b[90m   at \u001b[39mfixtures.js:33\n\n\u001b[0m \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[90m// 截图，看 Playwright 眼里这个窗口到底是什么样\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       \u001b[36mawait\u001b[39m window\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/debug-window.png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m\n \u001b[90m 35 |\u001b[39m\n \u001b[90m 36 |\u001b[39m       \u001b[0m\n\u001b[2m    at Object.base.extend.electronApp.scope (/home/nvidia/asr-fe-tests/fixtures.js:33:20)\u001b[22m"
                     }
                   ],
                   "stdout": [
@@ -116,43 +113,164 @@
                       "text": "🚀 全局启动 Electron...\n"
                     },
                     {
-                      "text": "📝 Tracing 已启动\n"
+                      "text": "firstWindow URL = \"\"\n"
                     },
                     {
-                      "text": "总结二维码截图已保存到 test-results/qr-debug.png,请检查\n"
+                      "text": "t=1.5s 窗口数=1 URLs= \"\"\n"
                     },
                     {
-                      "text": "🧹 关闭 Electron\n"
-                    }
-                  ],
-                  "stderr": [
+                      "text": "t=3s 窗口数=1 URLs= \"\"\n"
+                    },
                     {
-                      "text": "⚠️ 路由重置失败（可能窗口已关闭）: page.waitForSelector: Target page, context or browser has been closed\n"
+                      "text": "t=4.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=6s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=7.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=9s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=10.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=12s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=13.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=15s 窗口数=1 URLs= \"\"\n"
                     }
                   ],
+                  "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-07-21T06:43:31.097Z",
+                  "startTime": "2026-12-08T06:21:21.041Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/opt/test/test-results/startmeeting-第一次总结听悟网络波动/error-context.md"
+                      "path": "/home/nvidia/asr-fe-tests/test-results/startmeeting-第一个模板开始会议/error-context.md"
                     }
                   ],
                   "errorLocation": {
-                    "file": "/opt/test/pages/TemplateSettingsPage.js",
-                    "column": 64,
-                    "line": 1367
+                    "file": "/home/nvidia/asr-fe-tests/fixtures.js",
+                    "column": 20,
+                    "line": 33
                   }
                 }
               ],
               "status": "unexpected"
             }
           ],
-          "id": "c42e715530ac56399083-4fd23f493d163e456181",
+          "id": "c42e715530ac56399083-448d5d45a5dffedf53ea",
           "file": "startmeeting.test.js",
-          "line": 161,
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "第二个模板开始会议",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13,
+                  "error": {
+                    "message": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n",
+                    "stack": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\n    at Object.base.extend.electronApp.scope (/home/nvidia/asr-fe-tests/fixtures.js:33:20)",
+                    "location": {
+                      "file": "/home/nvidia/asr-fe-tests/fixtures.js",
+                      "column": 20,
+                      "line": 33
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mfixtures.js:33\n\n\u001b[0m \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[90m// 截图，看 Playwright 眼里这个窗口到底是什么样\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       \u001b[36mawait\u001b[39m window\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/debug-window.png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m\n \u001b[90m 35 |\u001b[39m\n \u001b[90m 36 |\u001b[39m       \u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/nvidia/asr-fe-tests/fixtures.js",
+                        "column": 20,
+                        "line": 33
+                      },
+                      "message": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\n\n\u001b[90m   at \u001b[39mfixtures.js:33\n\n\u001b[0m \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[90m// 截图，看 Playwright 眼里这个窗口到底是什么样\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       \u001b[36mawait\u001b[39m window\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/debug-window.png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m\n \u001b[90m 35 |\u001b[39m\n \u001b[90m 36 |\u001b[39m       \u001b[0m\n\u001b[2m    at Object.base.extend.electronApp.scope (/home/nvidia/asr-fe-tests/fixtures.js:33:20)\u001b[22m"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "🚀 全局启动 Electron...\n"
+                    },
+                    {
+                      "text": "firstWindow URL = \"\"\n"
+                    },
+                    {
+                      "text": "t=1.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=3s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=4.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=6s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=7.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=9s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=10.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=12s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=13.5s 窗口数=1 URLs= \"\"\n"
+                    },
+                    {
+                      "text": "t=15s 窗口数=1 URLs= \"\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T06:22:07.938Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/nvidia/asr-fe-tests/test-results/startmeeting-第二个模板开始会议/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/nvidia/asr-fe-tests/fixtures.js",
+                    "column": 20,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c42e715530ac56399083-daf84fa02cddece2f500",
+          "file": "startmeeting.test.js",
+          "line": 35,
           "column": 1
         }
       ]
@@ -160,11 +278,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-07-21T06:43:28.567Z",
-    "duration": 89252.16299999994,
+    "startTime": "2026-12-08T06:21:19.561Z",
+    "duration": 94399.926,
     "expected": 0,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 2,
     "flaky": 0
   }
 }

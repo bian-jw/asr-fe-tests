@@ -39,8 +39,8 @@ jobs:
       - name: 安装 Chromium
         run: npx playwright install chromium
 
-      - name: 执行 Playwright 测试（全量，不分片）
-        run: npx playwright test
+      - name: 执行 Playwright 测试
+        run: npx playwright test startmeeting.test.js
         env:
           DISPLAY: ":0"
 

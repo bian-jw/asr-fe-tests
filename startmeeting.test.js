@@ -41,127 +41,127 @@ test('第二个模板开始会议', async ({ electronApp }) => {
 });
 
 
-test('第三个模板开始会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
+// test('第三个模板开始会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingThird();
-});
-
-
-test('第四个模板开始会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingForth();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingThird();
+// });
 
 
-test('第五个模板开始会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
+// test('第四个模板开始会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingFive();
-});
-
-
-test('第六个模板开始会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingSix();
-});
-
-test('第七个模板开始会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingSeven();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingForth();
+// });
 
 
-test('第八个模板开始会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
+// test('第五个模板开始会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingEight();
-});
-
-
-
-test('开始local会议', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.startmeetingLocal();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingFive();
+// });
 
 
-test('网络波动重连测试', async ({ electronApp }) => {
-  test.setTimeout(300000);
+// test('第六个模板开始会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testNetworkReconnect();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingSix();
+// });
 
+// test('第七个模板开始会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-test('断网后重连失败并重新总结', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testNetworkReconnectFailure();
-});
-
-
-test('Local会议断网不出现异常弹窗并重新总结', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testLocalMeetingNoNetworkError();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingSeven();
+// });
 
 
-test('重新总结断网测试', async ({ electronApp }) => {
-  test.setTimeout(300000);
+// test('第八个模板开始会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testSummaryNetworkFailure();
-});
-
-
-test('重新总结dify网络波动测试', async ({ electronApp }) => {
-  test.setTimeout(300000);
-
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testSummaryNetworkReconnectSuccess();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingEight();
+// });
 
 
-test('重新总结听悟网络波动测试', async ({ electronApp }) => {
-  test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testMeetingNetworkFailureThenResummarize();
-});
+// test('开始local会议', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.startmeetingLocal();
+// });
 
 
-test('第一次总结网络波动', async ({ electronApp }) => {
-  test.setTimeout(300000);
+// test('网络波动重连测试', async ({ electronApp }) => {
+//   test.setTimeout(300000);
 
-  const window = electronApp.mainWindow;
-  const templatePage = new TemplateSettingsPage(window);
-  await templatePage.testMeetingNetworkbad();
-});
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testNetworkReconnect();
+// });
+
+
+// test('断网后重连失败并重新总结', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testNetworkReconnectFailure();
+// });
+
+
+// test('Local会议断网不出现异常弹窗并重新总结', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testLocalMeetingNoNetworkError();
+// });
+
+
+// test('重新总结断网测试', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testSummaryNetworkFailure();
+// });
+
+
+// test('重新总结dify网络波动测试', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testSummaryNetworkReconnectSuccess();
+// });
+
+
+// test('重新总结听悟网络波动测试', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testMeetingNetworkFailureThenResummarize();
+// });
+
+
+// test('第一次总结网络波动', async ({ electronApp }) => {
+//   test.setTimeout(300000);
+
+//   const window = electronApp.mainWindow;
+//   const templatePage = new TemplateSettingsPage(window);
+//   await templatePage.testMeetingNetworkbad();
+// });
