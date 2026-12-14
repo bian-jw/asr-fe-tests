@@ -8,11 +8,11 @@ jobs:
     runs-on: [self-hosted, "${{ matrix.runner }}"]
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         runner:
           - asr-x86-01
-          - asr-x86-02
+          # - asr-x86-02
 
     steps:
       - name: 检出代码

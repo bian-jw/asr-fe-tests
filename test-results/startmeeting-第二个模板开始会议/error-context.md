@@ -7,130 +7,220 @@
 # Test info
 
 - Name: startmeeting.test.js >> 第二个模板开始会议
-- Location: startmeeting.test.js:35:1
+- Location: startmeeting.test.js:78:1
 
 # Error details
 
 ```
-TimeoutError: page.screenshot: Timeout 30000ms exceeded.
+TimeoutError: locator.click: Timeout 30000ms exceeded.
 Call log:
-  - taking page screenshot
+  - waiting for getByText('研讨').first()
 
 ```
 
 # Test source
 
 ```ts
-  1   | const { test: base, expect } = require('@playwright/test');
-  2   | const { _electron: electron } = require('playwright');
-  3   | 
-  4   | // 用 base.extend 扩展 test 对象
-  5   | let test = base.extend({
-  6   |   electronApp: [   // fixture 名称
-  7   |     async ({}, use) => {
-  8   |       console.log('🚀 全局启动 Electron...');
-  9   |       const app = await electron.launch({
-  10  | 	      executablePath: '/home/nvidia/.local/share/asr-fe/asr-fe',
-  11  | 	      recordVideo: { dir: './test-results/videos' }
-  12  |       });
-  13  | //       const window = await app.firstWindow();                                                                       
-  14  | //   //网络空闲指的就是：浏览器在一段时间内（比如 500 毫秒）不再发出任何新的网络请求，说明页面需要的数据基本都加载完了，界面也应该渲染出来了。
-  15  | // //      await window.waitForLoadState('networkidle');
-  16  | //       await window.waitForLoadState('domcontentloaded');
-  17  | 
-  18  | 
-  19  |       // 观察后续有没有新窗口出现
-  20  |       app.on('window', (w) => console.log('新窗口出现, URL =', JSON.stringify(w.url())));
-  21  | 
-  22  |       const window = await app.firstWindow();
-  23  |       console.log('firstWindow URL =', JSON.stringify(window.url()));
-  24  | 
-  25  |       // 每 1.5 秒打印一次所有窗口，共 15 秒
-  26  |       for (let i = 0; i < 10; i++) {
-  27  |         await new Promise(r => setTimeout(r, 1500));
-  28  |         console.log(`t=${(i + 1) * 1.5}s 窗口数=${app.windows().length}`,
-  29  |           'URLs=', app.windows().map(w => JSON.stringify(w.url())).join(' | '));
-  30  |       }
-  31  | 
-  32  |       // 截图，看 Playwright 眼里这个窗口到底是什么样
-> 33  |       await window.screenshot({ path: 'test-results/debug-window.png' });
-      |                    ^ TimeoutError: page.screenshot: Timeout 30000ms exceeded.
-  34  | 
-  35  | 
-  36  |       
-  37  | 
-  38  | 
-  39  |       // 将 window 挂在 app 上，方便测试里直接用
-  40  |       app.mainWindow = window;
-  41  | 
-  42  |       // 启动 tracing
-  43  |       const context = app.context();
-  44  |       if (context) {
-  45  |         await context.tracing.start({ 
-  46  |           screenshots: true, 
-  47  |           snapshots: true 
-  48  |         });
-  49  |         console.log('📝 Tracing 已启动');
-  50  |       }
-  51  | 
-  52  |       // 使用 use(app) 把 app 暴露给测试
-  53  |       await use(app);
-  54  | 
-  55  |       // 所有测试结束后，执行清理
-  56  |       console.log('🧹 关闭 Electron');
-  57  |       // 确保 tracing 已停止（如果 afterEach 没有停止的话）
-  58  |       try {
-  59  |         const ctx = app.context();
-  60  |         if (ctx) {
-  61  |           await ctx.tracing.stop();
-  62  |         }
-  63  |       } catch (e) {
-  64  |         // tracing 可能已经停止，忽略错误
-  65  |       }
-  66  |       // 只有在 stop 完成之后，才能关闭浏览器或退出进程
-  67  |       await app.close();
-  68  |     },
-  69  |     { scope: 'worker' }   // ← 关键：worker 级别，同一个文件只启动一次
-  70  |   ]
-  71  | });
-  72  | 
-  73  | // ✅ 全局失败截图钩子 + 每个用例独立保存 trace
-  74  | test.afterEach(async ({ electronApp }, testInfo) => {
-  75  |   // 停止 tracing 并保存独立文件
-  76  |   const context = electronApp?.context();
-  77  |   if (context) {
-  78  |     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  79  |     const cleanTitle = testInfo.title.replace(/\s+/g, '_');
-  80  |     const tracePath = `test-results/trace-${cleanTitle}-${timestamp}.zip`;
-  81  |     await context.tracing.stop({ path: tracePath });
-  82  |     console.log(`📝 Trace 已保存: ${tracePath}`);
-  83  |     
-  84  |     // 为下一个用例重新启动 tracing
-  85  |     await context.tracing.start({ 
-  86  |       screenshots: true, 
-  87  |       snapshots: true 
-  88  |     });
-  89  |   }
-  90  | 
-  91  |   // 失败时截图
-  92  |   if (testInfo.status !== 'passed' && testInfo.status !== 'skipped') {
-  93  |     const window = electronApp?.mainWindow;
-  94  |     if (window) {
-  95  |       try {
-  96  |         // 确保页面仍然可用（Electron 未提前关闭）
-  97  |         await window.waitForSelector('body', { timeout: 2000 });
-  98  |         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  99  |         const cleanTitle = testInfo.title.replace(/\s+/g, '_');
-  100 |         const filePath = `test-results/failure-${cleanTitle}-${timestamp}.png`;
-  101 |         await window.screenshot({ path: filePath });
-  102 |         console.log(`📸 失败截图已保存: ${filePath}`);
-  103 |       } catch (e) {
-  104 |         console.warn('⚠️ 截图失败（可能窗口已关闭）:', e.message);
-  105 |       }
-  106 |     }
-  107 |   }
-  108 | });
-  109 | 
-  110 | module.exports = { test, expect };
-  111 | 
+  82  | 
+  83  |     // 停止ASR监听（持续监听方案）
+  84  |     await this.stopAsrMonitoringSimple(accumulatedAsrTexts);
+  85  | 
+  86  |     // 逐条打印收集到的所有ASR文本
+  87  |     console.log(`========== 完整会议ASR内容（持续监听方案） ==========`);
+  88  |     console.log('收集到的文本数量:', accumulatedAsrTexts.length);
+  89  |     accumulatedAsrTexts.forEach((text, index) => {
+  90  |       console.log(`[${index}]: ${text}`);
+  91  |     });
+  92  |     console.log(`====================================`);
+  93  | 
+  94  |     await this.window.getByRole('button', { name: '确认总结' }).click();
+  95  | 
+  96  |     const head = this.window.getByRole('heading', { name: '总结中' });
+  97  |     await head.waitFor({ state: 'visible', timeout: 15000 });
+  98  |     await head.waitFor({ state: 'hidden', timeout: 1800000 });
+  99  |     // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
+  100 |     await this.window.getByText('通用').first().click();
+  101 | 
+  102 |     await this.window.locator('.anticon.anticon-download > svg').first().click();
+  103 | 
+  104 |     const qrElement = this.window.locator('img'); // 根据实际选择器调整
+  105 | 
+  106 |     // 截取该元素的截图并获取二进制数据
+  107 |     const screenshot = await qrElement.screenshot({ type: 'png' });
+  108 |     require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
+  109 |     console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
+  110 | 
+  111 |     await this.window.getByRole('button', { name: 'Close' }).click();
+  112 |     await this.window.getByText('查看原文').click();
+  113 |     await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
+  114 |     await this.window.getByRole('button', { name: '原文 文本文档' }).click();
+  115 |     await this.window.getByRole('button', { name: '音频 音频文档' }).click();
+  116 |     await this.window.getByRole('button', { name: '确认下载' }).click();
+  117 |     // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
+  118 |     const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
+  119 |     // await this.window.pause();
+  120 |     // 截取该元素的截图并获取二进制数据
+  121 |     const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
+  122 |     require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
+  123 |     console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
+  124 | 
+  125 |     // 关闭"手机扫码下载资源"弹窗，避免影响后续用例
+  126 |     await this.window.getByRole('button', { name: 'Close' }).click();
+  127 |   }
+  128 | 
+  129 | 
+  130 |   async startmeetingSecond() {
+  131 |     await this.menuSetting.click();
+  132 |     await this.window.getByRole('button', { name: '保存设置' }).click();
+  133 |     // 判断声画融合按钮是否已打开，如果没打开则点击打开
+  134 |     // const switchElement = this.window.getByRole('switch');
+  135 |     // const isChecked = await switchElement.isChecked();
+  136 |     // if (!isChecked) {
+  137 |     //   await switchElement.click();
+  138 |     // }
+  139 | 
+  140 |     // 初始化累积ASR文本的数组
+  141 |     let accumulatedAsrTexts = [];
+  142 | 
+  143 |     await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
+  144 |     // 3. 等待抽屉根容器稳定可见
+  145 |     await this.window.locator('video').click();
+  146 | 
+  147 |     // 启动ASR持续监听（持续监听方案），确保不遗漏持续输出的内容
+  148 |     await this.startAsrMonitoringSimple(accumulatedAsrTexts);
+  149 | 
+  150 |     // 3. 等待抽屉的结束按钮可见并点击
+  151 |     const endButton = this.window.getByRole('button', { name: 'stop 结 束' });
+  152 |     await endButton.waitFor({ state: 'visible', timeout: 10000 });
+  153 |     await endButton.click();
+  154 |     await this.window.getByRole('button', { name: '总 结' }).click();
+  155 |     await this.window.locator('.ant-select').click();
+  156 |     await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+  157 |     await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+  158 |     await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+  159 |     // await this.window.keyboard.press('ArrowDown'); // 第4个选项：通用会议
+  160 |     await this.window.keyboard.press('Enter');      // 确认选择
+  161 | 
+  162 |     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
+  163 |     await this.window.waitForTimeout(30000);
+  164 | 
+  165 |     // 停止ASR监听（持续监听方案）
+  166 |     await this.stopAsrMonitoringSimple(accumulatedAsrTexts);
+  167 | 
+  168 |     // 逐条打印收集到的所有ASR文本
+  169 |     console.log(`========== 完整会议ASR内容（持续监听方案） ==========`);
+  170 |     console.log('收集到的文本数量:', accumulatedAsrTexts.length);
+  171 |     accumulatedAsrTexts.forEach((text, index) => {
+  172 |       console.log(`[${index}]: ${text}`);
+  173 |     });
+  174 |     console.log(`====================================`);
+  175 | 
+  176 |     await this.window.getByRole('button', { name: '确认总结' }).click();
+  177 | 
+  178 |     const head = this.window.getByRole('heading', { name: '总结中' });
+  179 |     await head.waitFor({ state: 'visible', timeout: 15000 });
+  180 |     await head.waitFor({ state: 'hidden', timeout: 1800000 });
+  181 |     // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
+> 182 |     await this.window.getByText('研讨').first().click();
+      |                                               ^ TimeoutError: locator.click: Timeout 30000ms exceeded.
+  183 | 
+  184 |     await this.window.locator('.anticon.anticon-download > svg').first().click();
+  185 | 
+  186 |     const qrElement = this.window.locator('img'); // 根据实际选择器调整
+  187 | 
+  188 |     // 截取该元素的截图并获取二进制数据
+  189 |     const screenshot = await qrElement.screenshot({ type: 'png' });
+  190 |     require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
+  191 |     console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
+  192 | 
+  193 |     await this.window.getByRole('button', { name: 'Close' }).click();
+  194 |     await this.window.getByText('查看原文').click();
+  195 |     await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
+  196 |     await this.window.getByRole('button', { name: '原文 文本文档' }).click();
+  197 |     await this.window.getByRole('button', { name: '音频 音频文档' }).click();
+  198 |     await this.window.getByRole('button', { name: '确认下载' }).click();
+  199 |     // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
+  200 |     const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
+  201 |     // await this.window.pause();
+  202 |     // 截取该元素的截图并获取二进制数据
+  203 |     const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
+  204 |     require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
+  205 |     console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
+  206 | 
+  207 |     // 关闭"手机扫码下载资源"弹窗，避免影响后续用例
+  208 |     await this.window.getByRole('button', { name: 'Close' }).click();
+  209 |   }
+  210 | 
+  211 | 
+  212 | 
+  213 |   async startmeetingThird() {
+  214 |     await this.menuSetting.click({ force: true });
+  215 |     await this.window.waitForTimeout(1000);
+  216 |     await this.window.getByRole('button', { name: '保存设置' }).click();
+  217 |     // 判断声画融合按钮是否已打开，如果没打开则点击打开
+  218 |     const switchElement = this.window.getByRole('switch');
+  219 |     try {
+  220 |       await switchElement.waitFor({ state: 'visible', timeout: 5000 });
+  221 |       const isChecked = await switchElement.isChecked();
+  222 |       if (!isChecked) {
+  223 |         await switchElement.click();
+  224 |       }
+  225 |     } catch (e) {
+  226 |       // 如果 switch 不存在或不可见，跳过此步骤
+  227 |       console.log('声画融合开关未找到或不可见，跳过');
+  228 |     }
+  229 |     await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
+  230 |     // 3. 等待抽屉根容器稳定可见
+  231 |     await this.window.locator('video').click();
+  232 | 
+  233 |     // 3. 等待抽屉的结束按钮可见并点击
+  234 |     const endButton = this.window.getByRole('button', { name: 'stop 结 束' });
+  235 |     await endButton.waitFor({ state: 'visible', timeout: 10000 });
+  236 |     await endButton.click();
+  237 |     await this.window.getByRole('button', { name: '总 结' }).click();
+  238 | 
+  239 |     // 点击 Select 容器打开下拉框
+  240 |     await this.window.locator('.ant-select').click();
+  241 |     await this.window.locator('.ant-select').click();
+  242 | 
+  243 |     // 使用键盘操作选择"研讨会议"（第3个选项）
+  244 |     await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+  245 |     // await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+  246 |     // await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+  247 | 
+  248 |     await this.window.keyboard.press('Enter');      // 确认选择
+  249 |     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
+  250 |     await this.window.waitForTimeout(30000);
+  251 |     await this.window.getByRole('button', { name: '确认总结' }).click();
+  252 | 
+  253 |     // await this.window.pause();
+  254 |     //^重新总结$ 意思是以重新开头总结结尾
+  255 |     const head = this.window.getByRole('heading', { name: '总结中' });
+  256 |     await head.waitFor({ state: 'visible', timeout: 15000 });
+  257 |     await head.waitFor({ state: 'hidden', timeout: 1800000 });
+  258 |     // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
+  259 |     await this.window.getByText('声画融合').first().click();
+  260 | 
+  261 |     await this.window.locator('.anticon.anticon-download > svg').first().click();
+  262 | 
+  263 |     // await this.window.pause();
+  264 | 
+  265 |     // const Jimp = require('jimp');
+  266 |     // const jsQR = require('jsqr');
+  267 |     // 弹窗提前显示，但二维码是异步渲染的，需要等二维码元素真正出现
+  268 |     const dialog = this.window.getByRole('dialog', { name: '手机扫码下载纪要' });
+  269 |     await dialog.waitFor({ state: 'visible', timeout: 15000 });
+  270 | 
+  271 |     // 用 JS evaluate 等待弹窗内出现可见的 canvas 或 img（二维码）
+  272 |     // 排除隐藏的会议截图 img（offsetParent === null 或尺寸为 0 的）
+  273 |     await this.window.waitForFunction(() => {
+  274 |       const dialogs = document.querySelectorAll('[role="dialog"]');
+  275 |       for (const d of dialogs) {
+  276 |         // 检查可见的 canvas
+  277 |         const canvas = d.querySelector('canvas');
+  278 |         if (canvas && canvas.offsetWidth > 10 && canvas.offsetHeight > 10) return true;
+  279 |         // 检查可见的 img（排除隐藏的会议截图）
+  280 |         const imgs = d.querySelectorAll('img');
+  281 |         for (const img of imgs) {
+  282 |           if (img.offsetWidth > 10 && img.offsetHeight > 10 && img.offsetParent !== null) return true;
 ```

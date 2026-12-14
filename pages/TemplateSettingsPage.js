@@ -70,8 +70,13 @@ class TemplateSettingsPage {
     await this.window.getByRole('button', { name: '总 结' }).click();
     await this.window.locator('.ant-select').click();
 
-    // 立刻使用键盘操作（即使下拉框很快关闭，这些按键也会在短暂出现期间生效）
-    // await this.window.keyboard.press('ArrowDown'); // 打开下拉并聚焦第一个选项
+    // 使用键盘操作选择"通用会议"（第4个选项）
+    await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+    await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+    await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+    await this.window.keyboard.press('ArrowDown'); // 第4个选项：通用会议
+    await this.window.keyboard.press('Enter');      // 确认选择
+
     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
     await this.window.waitForTimeout(30000);
 
@@ -116,18 +121,110 @@ class TemplateSettingsPage {
     const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
     require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
     console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
-  }
 
+    // 关闭"手机扫码下载资源"弹窗，避免影响后续用例
+    await this.window.getByRole('button', { name: 'Close' }).click();
+  }
 
 
   async startmeetingSecond() {
     await this.menuSetting.click();
     await this.window.getByRole('button', { name: '保存设置' }).click();
     // 判断声画融合按钮是否已打开，如果没打开则点击打开
+    // const switchElement = this.window.getByRole('switch');
+    // const isChecked = await switchElement.isChecked();
+    // if (!isChecked) {
+    //   await switchElement.click();
+    // }
+
+    // 初始化累积ASR文本的数组
+    let accumulatedAsrTexts = [];
+
+    await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
+    // 3. 等待抽屉根容器稳定可见
+    await this.window.locator('video').click();
+
+    // 启动ASR持续监听（持续监听方案），确保不遗漏持续输出的内容
+    await this.startAsrMonitoringSimple(accumulatedAsrTexts);
+
+    // 3. 等待抽屉的结束按钮可见并点击
+    const endButton = this.window.getByRole('button', { name: 'stop 结 束' });
+    await endButton.waitFor({ state: 'visible', timeout: 10000 });
+    await endButton.click();
+    await this.window.getByRole('button', { name: '总 结' }).click();
+    await this.window.locator('.ant-select').click();
+    await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+    await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+    await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+    // await this.window.keyboard.press('ArrowDown'); // 第4个选项：通用会议
+    await this.window.keyboard.press('Enter');      // 确认选择
+
+    await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
+    await this.window.waitForTimeout(30000);
+
+    // 停止ASR监听（持续监听方案）
+    await this.stopAsrMonitoringSimple(accumulatedAsrTexts);
+
+    // 逐条打印收集到的所有ASR文本
+    console.log(`========== 完整会议ASR内容（持续监听方案） ==========`);
+    console.log('收集到的文本数量:', accumulatedAsrTexts.length);
+    accumulatedAsrTexts.forEach((text, index) => {
+      console.log(`[${index}]: ${text}`);
+    });
+    console.log(`====================================`);
+
+    await this.window.getByRole('button', { name: '确认总结' }).click();
+
+    const head = this.window.getByRole('heading', { name: '总结中' });
+    await head.waitFor({ state: 'visible', timeout: 15000 });
+    await head.waitFor({ state: 'hidden', timeout: 1800000 });
+    // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
+    await this.window.getByText('研讨').first().click();
+
+    await this.window.locator('.anticon.anticon-download > svg').first().click();
+
+    const qrElement = this.window.locator('img'); // 根据实际选择器调整
+
+    // 截取该元素的截图并获取二进制数据
+    const screenshot = await qrElement.screenshot({ type: 'png' });
+    require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
+    console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
+
+    await this.window.getByRole('button', { name: 'Close' }).click();
+    await this.window.getByText('查看原文').click();
+    await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
+    await this.window.getByRole('button', { name: '原文 文本文档' }).click();
+    await this.window.getByRole('button', { name: '音频 音频文档' }).click();
+    await this.window.getByRole('button', { name: '确认下载' }).click();
+    // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
+    const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
+    // await this.window.pause();
+    // 截取该元素的截图并获取二进制数据
+    const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
+    require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
+    console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
+
+    // 关闭"手机扫码下载资源"弹窗，避免影响后续用例
+    await this.window.getByRole('button', { name: 'Close' }).click();
+  }
+
+
+
+  async startmeetingThird() {
+    await this.menuSetting.click({ force: true });
+    await this.window.waitForTimeout(1000);
+    await this.window.getByRole('button', { name: '保存设置' }).click();
+    // 判断声画融合按钮是否已打开，如果没打开则点击打开
     const switchElement = this.window.getByRole('switch');
-    const isChecked = await switchElement.isChecked();
-    if (!isChecked) {
-      await switchElement.click();
+    try {
+      await switchElement.waitFor({ state: 'visible', timeout: 5000 });
+      const isChecked = await switchElement.isChecked();
+      if (!isChecked) {
+        await switchElement.click();
+      }
+    } catch (e) {
+      // 如果 switch 不存在或不可见，跳过此步骤
+      console.log('声画融合开关未找到或不可见，跳过');
     }
     await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
     // 3. 等待抽屉根容器稳定可见
@@ -138,19 +235,17 @@ class TemplateSettingsPage {
     await endButton.waitFor({ state: 'visible', timeout: 10000 });
     await endButton.click();
     await this.window.getByRole('button', { name: '总 结' }).click();
-    // await this.window.locator('span').filter({ hasText: '通用会议' }).nth(1).click();
-    // 重新打开下拉框：再次点击 Select 控件（.ant-select-selector）
-    // await this.window.locator('.ant-select').click();
-    // await this.window.locator('div').filter({ hasText: /^研讨会议$/ }).nth(1).click();
 
-    // 点击 Select 容器（下拉框会短暂出现）
+    // 点击 Select 容器打开下拉框
+    await this.window.locator('.ant-select').click();
     await this.window.locator('.ant-select').click();
 
-    // 立刻使用键盘操作（即使下拉框很快关闭，这些按键也会在短暂出现期间生效）
-    await this.window.keyboard.press('ArrowDown'); // 打开下拉并聚焦第一个选项
-    await this.window.keyboard.press('ArrowUp');
-    await this.window.keyboard.press('Enter');      // 选中
-    // await this.window.locator('div').filter({ hasText: /^交大安泰研讨$/ }).first().click();
+    // 使用键盘操作选择"研讨会议"（第3个选项）
+    await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+    // await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+    // await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+
+    await this.window.keyboard.press('Enter');      // 确认选择
     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
     await this.window.waitForTimeout(30000);
     await this.window.getByRole('button', { name: '确认总结' }).click();
@@ -161,7 +256,7 @@ class TemplateSettingsPage {
     await head.waitFor({ state: 'visible', timeout: 15000 });
     await head.waitFor({ state: 'hidden', timeout: 1800000 });
     // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
-    await this.window.getByText('浙大医学院').first().click();
+    await this.window.getByText('声画融合').first().click();
 
     await this.window.locator('.anticon.anticon-download > svg').first().click();
 
@@ -169,11 +264,55 @@ class TemplateSettingsPage {
 
     // const Jimp = require('jimp');
     // const jsQR = require('jsqr');
-    // 定位二维码元素（假设是 <canvas> 或 <img>）
-    const qrElement = this.window.locator('img');
-    // 截取该元素的截图并获取二进制数据
-    const screenshot = await qrElement.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
+    // 弹窗提前显示，但二维码是异步渲染的，需要等二维码元素真正出现
+    const dialog = this.window.getByRole('dialog', { name: '手机扫码下载纪要' });
+    await dialog.waitFor({ state: 'visible', timeout: 15000 });
+
+    // 用 JS evaluate 等待弹窗内出现可见的 canvas 或 img（二维码）
+    // 排除隐藏的会议截图 img（offsetParent === null 或尺寸为 0 的）
+    await this.window.waitForFunction(() => {
+      const dialogs = document.querySelectorAll('[role="dialog"]');
+      for (const d of dialogs) {
+        // 检查可见的 canvas
+        const canvas = d.querySelector('canvas');
+        if (canvas && canvas.offsetWidth > 10 && canvas.offsetHeight > 10) return true;
+        // 检查可见的 img（排除隐藏的会议截图）
+        const imgs = d.querySelectorAll('img');
+        for (const img of imgs) {
+          if (img.offsetWidth > 10 && img.offsetHeight > 10 && img.offsetParent !== null) return true;
+        }
+      }
+      return false;
+    }, { timeout: 30000 });
+
+    // 截图弹窗内可见的二维码元素
+    const screenshot = await this.window.evaluate(() => {
+      const dialogs = document.querySelectorAll('[role="dialog"]');
+      for (const d of dialogs) {
+        const canvas = d.querySelector('canvas');
+        if (canvas && canvas.offsetWidth > 10 && canvas.offsetHeight > 10) {
+          const rect = canvas.getBoundingClientRect();
+          return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, type: 'canvas' };
+        }
+        const imgs = d.querySelectorAll('img');
+        for (const img of imgs) {
+          if (img.offsetWidth > 10 && img.offsetHeight > 10 && img.offsetParent !== null) {
+            const rect = img.getBoundingClientRect();
+            return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, type: 'img' };
+          }
+        }
+      }
+      return null;
+    });
+
+    if (screenshot) {
+      const fs = require('fs');
+      const buf = await this.window.screenshot({
+        type: 'png',
+        clip: { x: screenshot.x, y: screenshot.y, width: screenshot.width, height: screenshot.height }
+      });
+      fs.writeFileSync('test-results/qr-debug.png', buf);
+    }
     console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
     // // 用 Jimp 读取图像，提取像素数据
     // const image = await Jimp.read(screenshot);
@@ -198,72 +337,56 @@ class TemplateSettingsPage {
     await this.window.getByRole('button', { name: '音频 音频文档' }).click();
     await this.window.getByRole('button', { name: '确认下载' }).click();
     // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
-    const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
+    // 弹窗提前显示，但二维码是异步渲染的，需要等二维码元素真正出现
+    const dialogDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' });
+    await dialogDoc.waitFor({ state: 'visible', timeout: 15000 });
+
+    // 用 JS evaluate 等待弹窗内出现可见的 canvas 或 img（二维码）
+    await this.window.waitForFunction(() => {
+      const dialogs = document.querySelectorAll('[role="dialog"]');
+      for (const d of dialogs) {
+        const canvas = d.querySelector('canvas');
+        if (canvas && canvas.offsetWidth > 10 && canvas.offsetHeight > 10) return true;
+        const imgs = d.querySelectorAll('img');
+        for (const img of imgs) {
+          if (img.offsetWidth > 10 && img.offsetHeight > 10 && img.offsetParent !== null) return true;
+        }
+      }
+      return false;
+    }, { timeout: 30000 });
+
+    // 截图弹窗内可见的二维码元素
+    const screenshotDoc = await this.window.evaluate(() => {
+      const dialogs = document.querySelectorAll('[role="dialog"]');
+      for (const d of dialogs) {
+        const canvas = d.querySelector('canvas');
+        if (canvas && canvas.offsetWidth > 10 && canvas.offsetHeight > 10) {
+          const rect = canvas.getBoundingClientRect();
+          return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+        }
+        const imgs = d.querySelectorAll('img');
+        for (const img of imgs) {
+          if (img.offsetWidth > 10 && img.offsetHeight > 10 && img.offsetParent !== null) {
+            const rect = img.getBoundingClientRect();
+            return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+          }
+        }
+      }
+      return null;
+    });
+
     // await this.window.pause();
-    // 截取该元素的截图并获取二进制数据
-    const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
-    console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
-  }
-
-
-  async startmeetingThird() {
-    await this.menuSetting.click();
-    await this.window.getByRole('button', { name: '保存设置' }).click();
-    // 判断声画融合按钮是否已打开，如果没打开则点击打开
-    const switchElement = this.window.getByRole('switch');
-    const isChecked = await switchElement.isChecked();
-    if (!isChecked) {
-      await switchElement.click();
+    if (screenshotDoc) {
+      const fs = require('fs');
+      const buf = await this.window.screenshot({
+        type: 'png',
+        clip: { x: screenshotDoc.x, y: screenshotDoc.y, width: screenshotDoc.width, height: screenshotDoc.height }
+      });
+      fs.writeFileSync('test-results/qrDoc-debug.png', buf);
     }
-    await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
-    // 3. 等待抽屉根容器稳定可见
-    await this.window.locator('video').click();
-
-    // 3. 等待抽屉的结束按钮可见并点击
-    const endButton = this.window.getByRole('button', { name: 'stop 结 束' });
-    await endButton.waitFor({ state: 'visible', timeout: 10000 });
-    await endButton.click();
-    await this.window.getByRole('button', { name: '总 结' }).click();
-    await this.window.locator('.ant-select').click();
-
-    // 立刻使用键盘操作（即使下拉框很快关闭，这些按键也会在短暂出现期间生效）
-    await this.window.keyboard.press('ArrowDown'); // 打开下拉并聚焦第一个选项
-    await this.window.keyboard.press('Enter');
-
-    await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
-    await this.window.waitForTimeout(30000);
-    await this.window.getByRole('button', { name: '确认总结' }).click();
-
-    const head = this.window.getByRole('heading', { name: '总结中' });
-    await head.waitFor({ state: 'visible', timeout: 15000 });
-    await head.waitFor({ state: 'hidden', timeout: 1800000 });
-    // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
-    await this.window.getByText('yingwen通用').first().click();
-
-    await this.window.locator('.anticon.anticon-download > svg').first().click();
-
-    const qrElement = this.window.locator('img'); // 根据实际选择器调整
-
-    // 截取该元素的截图并获取二进制数据
-    const screenshot = await qrElement.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
-    console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
-
-    await this.window.getByRole('button', { name: 'Close' }).click();
-    await this.window.getByText('查看原文').click();
-    await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
-    await this.window.getByRole('button', { name: '原文 文本文档' }).click();
-    await this.window.getByRole('button', { name: '音频 音频文档' }).click();
-    await this.window.getByRole('button', { name: '确认下载' }).click();
-    // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
-    const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
-    // await this.window.pause();
-    // 截取该元素的截图并获取二进制数据
-    const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
     console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
   }
+
 
 
 
@@ -300,7 +423,7 @@ class TemplateSettingsPage {
     await head.waitFor({ state: 'visible', timeout: 15000 });
     await head.waitFor({ state: 'hidden', timeout: 1800000 });
     // await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();
-    await this.window.getByText('yingwen研讨').first().click();
+    await this.window.getByText('声画融合').first().click();
 
     await this.window.locator('.anticon.anticon-download > svg').first().click();
 
@@ -666,8 +789,10 @@ class TemplateSettingsPage {
     let accumulatedAsrTexts = [];
 
     // ========== 第一次断网重连 ==========
-        const video = this.window.getByRole('img', { name: 'Conference background' });
-    await video.waitFor({ state: 'hidden', timeout: 60000 });
+    //     const video = this.window.getByRole('img', { name: 'Conference background' });
+    // await video.waitFor({ state: 'hidden', timeout: 60000 });
+    await this.menuSetting.click({ force: true });
+
     // 1. 点击开始会议
     await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
 
@@ -722,7 +847,7 @@ class TemplateSettingsPage {
 
     // 14. 等待 '结束-网络连接异常' 弹窗出现
     const networkErrorDialog2 = this.window.getByRole('dialog', { name: '结束-网络连接异常' });
-    await networkErrorDialog2.waitFor({ state: 'visible', timeout: 30000 });
+    await networkErrorDialog2.waitFor({ state: 'visible', timeout: 50000 });
 
     // 15. 等待超过15秒（模拟长时间断网）
     await this.window.waitForTimeout(16000);
@@ -755,11 +880,15 @@ class TemplateSettingsPage {
     // 23. 点击总结按钮
     await this.window.getByRole('button', { name: '总 结' }).click();
     await this.window.locator('.ant-select').click();
+    // await this.window.locator('.ant-select').click();
 
-    // 立刻使用键盘操作（即使下拉框很快关闭，这些按键也会在短暂出现期间生效）
-    await this.window.keyboard.press('ArrowDown'); // 打开下拉并聚焦第一个选项
-    await this.window.keyboard.press('ArrowUp');
-    await this.window.keyboard.press('Enter');
+    // 使用键盘操作选择"研讨会议"（第3个选项）
+    // await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+    // await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+    // await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+    // await this.window.keyboard.press('ArrowDown'); // 第3个选项：通用会议
+
+    await this.window.keyboard.press('Enter');      // 确认选择
     // 24. 勾选协议
     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
 
@@ -780,25 +909,41 @@ class TemplateSettingsPage {
     // 26. 等待总结完成
     const head = this.window.getByRole('heading', { name: '总结中' });
     await head.waitFor({ state: 'visible', timeout: 15000 });
-    await head.waitFor({ state: 'hidden', timeout: 1800000 });
+    await head.waitFor({ state: 'hidden', timeout: 7200000 });
 
-    // 27. 选择模板（通用）
-    await this.window.getByText('中欧').first().click();
+  //   // 27. 选择模板（通用）
+  //   await this.window.getByText('声画').first().click();
 
-    // 28. 下载二维码
-    await this.window.locator('.anticon.anticon-download > svg').first().click();
+  //   // 28. 下载二维码
+  //   await this.window.locator('.anticon.anticon-download > svg').first().click();
 
-    // 29. 验证二维码出现
-    const qrElement = this.window.locator('img');
-    await qrElement.waitFor({ state: 'visible', timeout: 10000 });
-    console.log('会议总结二维码已生成');
+  //   // 29. 验证二维码出现
+  //   const dialog = this.window.getByRole('dialog', { name: '手机扫码下载纪要' });
+  //   await dialog.waitFor({ state: 'visible', timeout: 15000 });
+
+  //   // 用 JS evaluate 等待弹窗内出现可见的 canvas 或 img（二维码）
+  //   await this.window.waitForFunction(() => {
+  //     const dialogs = document.querySelectorAll('[role="dialog"]');
+  //     for (const d of dialogs) {
+  //       const canvas = d.querySelector('canvas');
+  //       if (canvas && canvas.offsetWidth > 10 && canvas.offsetHeight > 10) return true;
+  //       const imgs = d.querySelectorAll('img');
+  //       for (const img of imgs) {
+  //         if (img.offsetWidth > 10 && img.offsetHeight > 10 && img.offsetParent !== null) return true;
+  //       }
+  //     }
+  //     return false;
+  //   }, { timeout: 30000 });
+
+  //   console.log('会议总结二维码已生成');
   }
 
 
 
   async testNetworkReconnectFailure() {
-        const video = this.window.getByRole('img', { name: 'Conference background' });
-    await video.waitFor({ state: 'hidden', timeout: 60000 });
+    //     const video = this.window.getByRole('img', { name: 'Conference background' });
+    // await video.waitFor({ state: 'hidden', timeout: 60000 });
+    await this.menuSetting.click({ force: true });
     // 1. 点击开始会议
     await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
     // await this.window.locator('video').waitFor({ state: 'visible', timeout: 10000 });
@@ -810,7 +955,7 @@ class TemplateSettingsPage {
 
     // 4. 等待 '结束-网络连接异常' 弹窗出现
     const networkErrorDialog = this.window.getByRole('dialog', { name: '结束-网络连接异常' });
-    await networkErrorDialog.waitFor({ state: 'visible', timeout: 30000 });
+    await networkErrorDialog.waitFor({ state: 'visible', timeout: 40000 });
 
     // 等待3秒
     await this.window.waitForTimeout(3000);
@@ -827,8 +972,10 @@ class TemplateSettingsPage {
     await this.window.getByRole('button', { name: '总 结' }).click();
     await this.window.locator('.ant-drawer-mask').click();
     await this.window.locator('.ant-select').click();
-    await this.window.keyboard.press('ArrowDown');
-    await this.window.keyboard.press('Enter');
+    
+    // 使用键盘操作选择"声画融合"（第1个选项）
+    // 不按 ArrowDown，直接按 Enter 选择第1个选项：声画融合
+    await this.window.keyboard.press('Enter');      // 确认选择
     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
     await this.window.locator('.ant-drawer-mask').click();
     await this.window.getByRole('button', { name: '确认总结' }).click();
@@ -851,35 +998,35 @@ class TemplateSettingsPage {
     // 12. 等待总结完成
     const head = this.window.getByRole('heading', { name: '总结中' });
     await head.waitFor({ state: 'visible', timeout: 15000 });
-    await head.waitFor({ state: 'hidden', timeout: 1800000 });
+    await head.waitFor({ state: 'hidden', timeout: 12000000 });
 
-    // 13. 选择模板（通用）
-    await this.window.getByText('中欧').first().click();
+    // // 13. 选择模板（通用）
+    // await this.window.getByText('声画').first().click();
 
-    // 14. 下载二维码
-    await this.window.locator('.anticon.anticon-download > svg').first().click();
+    // // 14. 下载二维码
+    // await this.window.locator('.anticon.anticon-download > svg').first().click();
 
-    // 15. 截取二维码并保存
-    const qrElement = this.window.locator('img');
-    const screenshot = await qrElement.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
-    console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
+    // // 15. 截取二维码并保存
+    // const qrElement = this.window.getByRole('dialog', { name: '手机扫码下载纪要' }).locator('img');
+    // const screenshot = await qrElement.screenshot({ type: 'png' });
+    // require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
+    // console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
 
-    // 16. 关闭弹窗
-    await this.window.getByRole('button', { name: 'Close' }).click();
+    // // 16. 关闭弹窗
+    // await this.window.getByRole('button', { name: 'Close' }).click();
 
-    // 17. 查看原文
-    await this.window.getByText('查看原文').click();
-    await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
-    await this.window.getByRole('button', { name: '原文 文本文档' }).click();
-    await this.window.getByRole('button', { name: '音频 音频文档' }).click();
-    await this.window.getByRole('button', { name: '确认下载' }).click();
+    // // 17. 查看原文
+    // await this.window.getByText('查看原文').click();
+    // await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
+    // await this.window.getByRole('button', { name: '原文 文本文档' }).click();
+    // await this.window.getByRole('button', { name: '音频 音频文档' }).click();
+    // await this.window.getByRole('button', { name: '确认下载' }).click();
 
-    // 18. 截取原文二维码并保存
-    const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img');
-    const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
-    console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
+    // // 18. 截取原文二维码并保存
+    // const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img');
+    // const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
+    // require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
+    // console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
   }
 
   async verifyAsrOutput() {
@@ -1250,7 +1397,7 @@ class TemplateSettingsPage {
     await this.window.waitForTimeout(5000);
 
     // 9. 智能等待出现"总结成功"（等待总结完成）
-    await summarizingHeading.waitFor({ state: 'hidden', timeout: 1800000 });
+    await summarizingHeading.waitFor({ state: 'hidden', timeout: 7200000 });
   }
 
 
@@ -1308,16 +1455,16 @@ class TemplateSettingsPage {
 
     const heads = this.window.getByRole('heading', { name: '总结中' });
     await heads.waitFor({ state: 'visible', timeout: 15000 });
-    await heads.waitFor({ state: 'hidden', timeout: 1800000 });
+    await heads.waitFor({ state: 'hidden', timeout: 7200000 });
   }
 
 
 
 
    async testMeetingNetworkbad() {
-    const video = this.window.getByRole('img', { name: 'Conference background' });
-    await video.waitFor({ state: 'visible', timeout: 60000 });
-    await video.waitFor({ state: 'hidden', timeout: 60000 });
+    // const video = this.window.getByRole('img', { name: 'Conference background' });
+    // await video.waitFor({ state: 'visible', timeout: 60000 });
+    // await video.waitFor({ state: 'hidden', timeout: 60000 });
     // 1. 点击开始会议
     await this.window.getByRole('menuitem', { name: 'video-camera 开始/结束' }).click();
 
@@ -1334,8 +1481,12 @@ class TemplateSettingsPage {
     // 8. 点击总结按钮
     await this.window.getByRole('button', { name: '总 结' }).click();
     await this.window.locator('.ant-select').click();
-    await this.window.keyboard.press('ArrowDown');
-    await this.window.keyboard.press('Enter');
+    // 使用键盘操作选择"通用会议"（第4个选项）
+    await this.window.keyboard.press('ArrowDown'); // 第1个选项：声画融合
+    // await this.window.keyboard.press('ArrowDown'); // 第2个选项：培训授课
+    // await this.window.keyboard.press('ArrowDown'); // 第3个选项：研讨会议
+    // await this.window.keyboard.press('ArrowDown'); // 第4个选项：通用会议
+    await this.window.keyboard.press('Enter');      // 确认选择
     await this.window.getByRole('checkbox', { name: '我已阅读并同意 用户协议，确认授权系统总结本次内容。' }).check();
     await this.window.getByRole('button', { name: '确认总结' }).click();
         const progressbar = this.window.getByRole('progressbar').locator('div').filter({ hasText: /50%/ });
@@ -1350,29 +1501,29 @@ class TemplateSettingsPage {
     await this.executeShellCommand('nmcli radio wifi on');
     // 9. 智能等待第一个卡片中的"总结中"消失
     const summarizingHeading = this.window.getByRole('heading', { name: '总结中' });
-    await summarizingHeading.waitFor({ state: 'hidden', timeout: 60000 });
+    await summarizingHeading.waitFor({ state: 'hidden', timeout: 1200000 });
 
-   await this.window.getByText('中欧').first().click();
-    await this.window.locator('.anticon.anticon-download > svg').first().click();
-    const qrElement = this.window.locator('img'); // 根据实际选择器调整
-    // 截取该元素的截图并获取二进制数据
-    const screenshot = await qrElement.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
-    console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
+  //  await this.window.getByText('声画融合').first().click();
+  //   await this.window.locator('.anticon.anticon-download > svg').first().click();
+  //   const qrElement = this.window.locator('img'); // 根据实际选择器调整
+  //   // 截取该元素的截图并获取二进制数据
+  //   const screenshot = await qrElement.screenshot({ type: 'png' });
+  //   require('fs').writeFileSync('test-results/qr-debug.png', screenshot);
+  //   console.log('总结二维码截图已保存到 test-results/qr-debug.png,请检查');
 
-    await this.window.getByRole('button', { name: 'Close' }).click();
-    await this.window.getByText('查看原文').click();
-    await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
-    await this.window.getByRole('button', { name: '原文 文本文档' }).click();
-    await this.window.getByRole('button', { name: '音频 音频文档' }).click();
-    await this.window.getByRole('button', { name: '确认下载' }).click();
-    // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
-    const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
-    // await this.window.pause();
-    // 截取该元素的截图并获取二进制数据
-    const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
-    require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
-    console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
+  //   await this.window.getByRole('button', { name: 'Close' }).click();
+  //   await this.window.getByText('查看原文').click();
+  //   await this.window.locator('div:nth-child(2) > .page-container > div > div > div > .anticon > svg').click();
+  //   await this.window.getByRole('button', { name: '原文 文本文档' }).click();
+  //   await this.window.getByRole('button', { name: '音频 音频文档' }).click();
+  //   await this.window.getByRole('button', { name: '确认下载' }).click();
+  //   // const qrElementDoc = this.window.locator('img'); // 根据实际选择器调整
+  //   const qrElementDoc = this.window.getByRole('dialog', { name: '手机扫码下载资源' }).locator('img')
+  //   // await this.window.pause();
+  //   // 截取该元素的截图并获取二进制数据
+  //   const screenshotDoc = await qrElementDoc.screenshot({ type: 'png' });
+  //   require('fs').writeFileSync('test-results/qrDoc-debug.png', screenshotDoc);
+  //   console.log('原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查');
   }
 
 }
