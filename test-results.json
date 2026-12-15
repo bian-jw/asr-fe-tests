@@ -4,7 +4,9 @@
       "/home/pc/.nvm/versions/node/v24.14.0/bin/node",
       "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/node_modules/.bin/playwright",
       "test",
-      "startmeeting.test.js"
+      "startmeeting.test.js",
+      "-g",
+      "重新总结听悟网络波动测试"
     ],
     "configFile": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/playwright.config.js",
     "rootDir": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests",
@@ -72,742 +74,8 @@
       "line": 0,
       "specs": [
         {
-          "title": "第一个模板开始会议",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 100978,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "🚀 全局启动 Electron...\n"
-                    },
-                    {
-                      "text": "firstWindow URL = \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=1.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=3s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=4.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=6s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=7.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=9s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=10.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=12s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=13.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=15s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "📝 Tracing 已启动\n"
-                    },
-                    {
-                      "text": "========== 完整会议ASR内容（持续监听方案） ==========\n"
-                    },
-                    {
-                      "text": "收集到的文本数量: \u001b[33m31\u001b[39m\n"
-                    },
-                    {
-                      "text": "[0]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说你比如说我\n"
-                    },
-                    {
-                      "text": "[1]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说你比如说我们的FGF,\n"
-                    },
-                    {
-                      "text": "[2]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你们的FGF, 这是\n"
-                    },
-                    {
-                      "text": "[3]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你们的FGF, 这是一GF\n"
-                    },
-                    {
-                      "text": "[4]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你们的FGF, 这是一GF都是生\n"
-                    },
-                    {
-                      "text": "[5]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你比的FGF, 这是一GF都是生长的东西\n"
-                    },
-                    {
-                      "text": "[6]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你比的FGF, 这是一GF都是生长的东西来刺激心肌他自\n"
-                    },
-                    {
-                      "text": "[7]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你比你比如说比如说我们这个病毒，它是生长因子西来刺激心肌他自己的血\n"
-                    },
-                    {
-                      "text": "[8]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你比你比如说比如说我们这个病毒，它是生长因子西来刺激心肌他自己的血管新生。\n"
-                    },
-                    {
-                      "text": "[9]: 第三点，他这个就是通过这个干细胞分泌的一些。比如说比如说你比你比如说比如说我们这个病毒，它是生长因子西来刺激心肌他自己的血管新生，他的\n"
-                    },
-                    {
-                      "text": "[10]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维细胞\n"
-                    },
-                    {
-                      "text": "[11]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维细胞功能。\n"
-                    },
-                    {
-                      "text": "[12]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，因为什\n"
-                    },
-                    {
-                      "text": "[13]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，因为什么来修复心脏？\n"
-                    },
-                    {
-                      "text": "[14]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功\n"
-                    },
-                    {
-                      "text": "[15]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能是这是\n"
-                    },
-                    {
-                      "text": "[16]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是叮当指，当然还有\n"
-                    },
-                    {
-                      "text": "[17]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是叮当指，当然还有一个气道低底\n"
-                    },
-                    {
-                      "text": "[18]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是叮当指，当然还有一个气道低底层干\n"
-                    },
-                    {
-                      "text": "[19]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢\n"
-                    },
-                    {
-                      "text": "[20]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢性阻塞性\n"
-                    },
-                    {
-                      "text": "[21]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢性阻塞性的\n"
-                    },
-                    {
-                      "text": "[22]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺病，总是上不去\n"
-                    },
-                    {
-                      "text": "[23]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气儿\n"
-                    },
-                    {
-                      "text": "[24]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气儿或者\n"
-                    },
-                    {
-                      "text": "[25]: 比如说比如说你比你比如说比如说我们这个病毒，它是生长因子来源于心肌，它自己的血管新生，它的一些纤维素等等，这些东西来修复心脏的收缩的功能。这是增生值。当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气，呼哧或\n"
-                    },
-                    {
-                      "text": "[26]: 当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气，呼哧呼哧呼哧，这种也的确是\n"
-                    },
-                    {
-                      "text": "[27]: 当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气，呼哧呼哧呼哧，这种也的确是。那么这是\n"
-                    },
-                    {
-                      "text": "[28]: 当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气，呼哧呼哧呼哧，这种也的确是，这是一个唯一的一\n"
-                    },
-                    {
-                      "text": "[29]: 当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气，呼哧呼哧呼哧，这种那的确是这是一个唯一的一个是\n"
-                    },
-                    {
-                      "text": "[30]: 当然还有一个气道低底层干细胞，这个就是慢性阻塞性的肺力，总是上不来气，呼哧呼哧呼哧，这种那的确是这是一个唯一的一个是来自于基\n"
-                    },
-                    {
-                      "text": "====================================\n"
-                    },
-                    {
-                      "text": "总结二维码截图已保存到 test-results/qr-debug.png,请检查\n"
-                    },
-                    {
-                      "text": "原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查\n"
-                    },
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-第一个模板开始会议-2026-12-14T07-24-36-913Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:22:43.578Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-448d5d45a5dffedf53ea",
-          "file": "startmeeting.test.js",
-          "line": 69,
-          "column": 1
-        },
-        {
-          "title": "第二个模板开始会议",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 121365,
-                  "error": {
-                    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('研讨').first()\u001b[22m\n",
-                    "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('研讨').first()\u001b[22m\n\n    at TemplateSettingsPage.startmeetingSecond (/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js:182:47)\n    at /home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/startmeeting.test.js:83:3",
-                    "location": {
-                      "file": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js",
-                      "column": 47,
-                      "line": 182
-                    },
-                    "snippet": "\u001b[90m   at \u001b[39mpages/TemplateSettingsPage.js:182\n\n\u001b[0m \u001b[90m 180 |\u001b[39m     \u001b[36mawait\u001b[39m head\u001b[33m.\u001b[39mwaitFor({ state\u001b[33m:\u001b[39m \u001b[32m'hidden'\u001b[39m\u001b[33m,\u001b[39m timeout\u001b[33m:\u001b[39m \u001b[35m1800000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 181 |\u001b[39m     \u001b[90m// await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 182 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByText(\u001b[32m'研讨'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 183 |\u001b[39m\n \u001b[90m 184 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mlocator(\u001b[32m'.anticon.anticon-download > svg'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 185 |\u001b[39m\u001b[0m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js",
-                        "column": 47,
-                        "line": 182
-                      },
-                      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('研讨').first()\u001b[22m\n\n\n\u001b[90m   at \u001b[39mpages/TemplateSettingsPage.js:182\n\n\u001b[0m \u001b[90m 180 |\u001b[39m     \u001b[36mawait\u001b[39m head\u001b[33m.\u001b[39mwaitFor({ state\u001b[33m:\u001b[39m \u001b[32m'hidden'\u001b[39m\u001b[33m,\u001b[39m timeout\u001b[33m:\u001b[39m \u001b[35m1800000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 181 |\u001b[39m     \u001b[90m// await this.window.locator('div').filter({ hasText: /重新总结/ }).nth(0).click();\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 182 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByText(\u001b[32m'研讨'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 183 |\u001b[39m\n \u001b[90m 184 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mlocator(\u001b[32m'.anticon.anticon-download > svg'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 185 |\u001b[39m\u001b[0m\n\u001b[2m    at TemplateSettingsPage.startmeetingSecond (/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js:182:47)\u001b[22m\n\u001b[2m    at /home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/startmeeting.test.js:83:3\u001b[22m"
-                    }
-                  ],
-                  "stdout": [
-                    {
-                      "text": "========== 完整会议ASR内容（持续监听方案） ==========\n"
-                    },
-                    {
-                      "text": "收集到的文本数量: \u001b[33m31\u001b[39m\n"
-                    },
-                    {
-                      "text": "[0]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化。以及\n"
-                    },
-                    {
-                      "text": "[1]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化以及从严\n"
-                    },
-                    {
-                      "text": "[2]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化，以及从严惩这两个\n"
-                    },
-                    {
-                      "text": "[3]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化以及重叠惩，这两个是一个逆向的过程。\n"
-                    },
-                    {
-                      "text": "[4]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化以及重叠惩，这两个是一个逆向的过程，还有你\n"
-                    },
-                    {
-                      "text": "[5]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你的感觉到的医学应用\n"
-                    },
-                    {
-                      "text": "[6]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你的感觉到的医学应用是怎么样？大家\n"
-                    },
-                    {
-                      "text": "[7]: 应该是很清晰的，知道怎么分类。它每一类干细胞它的特征是什么？剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样，大家熟悉也\n"
-                    },
-                    {
-                      "text": "[8]: 剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样？大家熟悉了解、掌握，收\n"
-                    },
-                    {
-                      "text": "[9]: 剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样？大家熟悉了解、掌握，收集了解\n"
-                    },
-                    {
-                      "text": "[10]: 剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样？大家熟悉了解、掌握，收集了解就OK了\n"
-                    },
-                    {
-                      "text": "[11]: 剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样？大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思不需要\n"
-                    },
-                    {
-                      "text": "[12]: 剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样？大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们不\n"
-                    },
-                    {
-                      "text": "[13]: 剩下的干细胞的研究意义，细胞的分化以及重叠成这两个是一个逆向的过程，还有你对干细胞的医学应用是怎么样？大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要\n"
-                    },
-                    {
-                      "text": "[14]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要啊。我\n"
-                    },
-                    {
-                      "text": "[15]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要25块钱5厘米以\n"
-                    },
-                    {
-                      "text": "[16]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要25块钱5厘米以上\n"
-                    },
-                    {
-                      "text": "[17]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解米以上就是我们的一个掌握的这\n"
-                    },
-                    {
-                      "text": "[18]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解米以上就是我们的一个掌握的这样的一个\n"
-                    },
-                    {
-                      "text": "[19]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做\n"
-                    },
-                    {
-                      "text": "[20]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它\n"
-                    },
-                    {
-                      "text": "[21]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比\n"
-                    },
-                    {
-                      "text": "[22]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成花了几棵树\n"
-                    },
-                    {
-                      "text": "[23]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树\n"
-                    },
-                    {
-                      "text": "[24]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树有小\n"
-                    },
-                    {
-                      "text": "[25]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树，有小树，那么我们\n"
-                    },
-                    {
-                      "text": "[26]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树，有小树。我们每一个树枝的\n"
-                    },
-                    {
-                      "text": "[27]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树，有小树。我们每一个树枝的分叉\n"
-                    },
-                    {
-                      "text": "[28]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树，有小树，那么我们每一个树枝的分叉都由榆树\n"
-                    },
-                    {
-                      "text": "[29]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树，有小树，那么我们每一个树枝的分叉都由于树干，那我们\n"
-                    },
-                    {
-                      "text": "[30]: 大家熟悉了解、掌握，熟悉了解就OK了，理解他的意思，不需要我们，不需要首先我们理解一下，这是我们的一个掌握的这样的一个点。什么叫做一个我把它比成画了几棵树，有大树，有小树，那么我们每一个树枝的分叉都有一个树干。那我们仅仅为什么要有\n"
-                    },
-                    {
-                      "text": "====================================\n"
-                    },
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-第二个模板开始会议-2026-12-14T07-26-38-104Z.zip\n"
-                    },
-                    {
-                      "text": "📸 失败截图已保存: test-results/failure-第二个模板开始会议-2026-12-14T07-26-40-193Z.png\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    },
-                    {
-                      "text": "🧹 关闭 Electron\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:24:40.609Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/test-results/startmeeting-第二个模板开始会议/error-context.md"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js",
-                    "column": 47,
-                    "line": 182
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "c42e715530ac56399083-daf84fa02cddece2f500",
-          "file": "startmeeting.test.js",
-          "line": 78,
-          "column": 1
-        },
-        {
-          "title": "第三个模板开始会议",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 112701,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "🚀 全局启动 Electron...\n"
-                    },
-                    {
-                      "text": "firstWindow URL = \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=1.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=3s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=4.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=6s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=7.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=9s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=10.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=12s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=13.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=15s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "📝 Tracing 已启动\n"
-                    },
-                    {
-                      "text": "总结二维码截图已保存到 test-results/qr-debug.png,请检查\n"
-                    },
-                    {
-                      "text": "原文二维码截图已保存到 test-results/qrDoc-debug.png,请检查\n"
-                    },
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-第三个模板开始会议-2026-12-14T07-28-49-465Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:26:43.659Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-2de5c3dfa29ff7f19add",
-          "file": "startmeeting.test.js",
-          "line": 86,
-          "column": 1
-        },
-        {
-          "title": "网络波动重连测试",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 248491,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "========== 完整会议ASR内容（持续监听方案） ==========\n"
-                    },
-                    {
-                      "text": "收集到的文本数量: \u001b[33m36\u001b[39m\n"
-                    },
-                    {
-                      "text": "[0]: 可以develop所有的，你这个技能非常全面的lily的组织无\n"
-                    },
-                    {
-                      "text": "[1]: 可以develop所有的，你这个技能非常全面的leading的组织。无论是人也好，不是\n"
-                    },
-                    {
-                      "text": "[2]: 可以develop所有的，你这个技能非常全面的leading的组织。无论是人也好，不是人也好，都是\n"
-                    },
-                    {
-                      "text": "[3]: 可以develop所有的，你这个技能非常全面的leading的组织。无论是人也好，活动物也好，还有能干细\n"
-                    },
-                    {
-                      "text": "[4]: 可以develop所有的，你这个技能非常全面的leading的组织。无论是人也好，活动物也好，还有能干细胞\n"
-                    },
-                    {
-                      "text": "[5]: 可以develop所有的，你这个技能非常全面的leading的组织。无论是人也好，活动也好，全能干细胞好。那么\n"
-                    },
-                    {
-                      "text": "[6]: 可以develop所有的，你这个技能非常全面的leading的组织。无论是人也好，活动也好，全能干细胞好，那么比玄农\n"
-                    },
-                    {
-                      "text": "[7]: 无论是人也好，活动也好，全能干细胞比全能他的这个能耐，\n"
-                    },
-                    {
-                      "text": "[8]: 无论是人也好，活动也好，全能干细胞比全能大概在这个门外，\n"
-                    },
-                    {
-                      "text": "[9]: 无论是人也好，活动也好，全能干细胞比全能他的这个能耐弱了那么一\n"
-                    },
-                    {
-                      "text": "[10]: 如\n"
-                    },
-                    {
-                      "text": "[11]: 你不能说他是全\n"
-                    },
-                    {
-                      "text": "[12]: 你不能说他是全民的，全民只有受众\n"
-                    },
-                    {
-                      "text": "[13]: 你不能说他是全民的，全民只有受众的爱。但是我\n"
-                    },
-                    {
-                      "text": "[14]: 你不能说他是全民的，全民只有收入吗？但是赔陪他在一起。你\n"
-                    },
-                    {
-                      "text": "[15]: 你不能说他是全民的，全民只有收入吗？但是赔陪他在一起，你就站在行\n"
-                    },
-                    {
-                      "text": "[16]: 你不能说他是全民的，全民只有收入吗？但是赔陪他在一起，你就站在行程中都可\n"
-                    },
-                    {
-                      "text": "[17]: 你不能说他是全民的，全民只有收入吗？但是赔的概率高，你的专业学生都可以分化他\n"
-                    },
-                    {
-                      "text": "[18]: 你不能说他是全民的，全民只有收入吗？但是赔的概率高，你的专业学生都可以分化，他也很\n"
-                    },
-                    {
-                      "text": "[19]: 你不能说他是全民的，全民只有收入吗？但是赔的概率高，你的专业学生都都可以升华，他也很棒，主要是可以\n"
-                    },
-                    {
-                      "text": "[20]: 你不能说他是全民的，全民只有收入吗？但是赔的概率高，你的专业学生都都可以升华，他也很棒，主要是可以用于人\n"
-                    },
-                    {
-                      "text": "[21]: 你不能说他是全民的，全民只有收入吗？但是赔的概率高，你的专业学生都都可以升华，他也很棒。主要是可以用于我们\n"
-                    },
-                    {
-                      "text": "[22]: 你不能说他是全民的，全民只有收入吗？但是赔的概率高，你的专业学生都都可以升华，他也很棒。主要是可以用于我们的一些大的治\n"
-                    },
-                    {
-                      "text": "[23]: 主要是可以用于我们的一些细胞的治疗。比如说\n"
-                    },
-                    {
-                      "text": "[24]: 主要是可以用于我们的一些细胞的治疗。比如说他给你，\n"
-                    },
-                    {
-                      "text": "[25]: 主要是可以用于我们的一些细胞的治疗。比如说他平分平均，\n"
-                    },
-                    {
-                      "text": "[26]: 你这个是A\n"
-                    },
-                    {
-                      "text": "[27]: 你这个是early\n"
-                    },
-                    {
-                      "text": "[28]: 一个是early girl, 两\n"
-                    },
-                    {
-                      "text": "[29]: 一个是early bird button, 两个单，这两个\n"
-                    },
-                    {
-                      "text": "[30]: 一个是early bird button, 两个单，这两个单也是足\n"
-                    },
-                    {
-                      "text": "[31]: 一个是early bird button, 两个单，这两个单也是足足地\n"
-                    },
-                    {
-                      "text": "[32]: 一个是early bird button, 两个单，这两个单能也是足足递减的。那么\n"
-                    },
-                    {
-                      "text": "[33]: 一个是early bird button, 两个单，这两个单能也是足足递减的。那么这个欧洲\n"
-                    },
-                    {
-                      "text": "[34]: 一个是early bird button, 两个单，这两个单能也是足足递减的。那么这个oracle potential自\n"
-                    },
-                    {
-                      "text": "[35]: 一个是early bird button, 两个单，这两个单能也是足足递减的。这个oracle potential自行车，它\n"
-                    },
-                    {
-                      "text": "====================================\n"
-                    },
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-网络波动重连测试-2026-12-14T07-32-52-702Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:28:53.001Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-a6080a0662ee38b33537",
-          "file": "startmeeting.test.js",
-          "line": 150,
-          "column": 1
-        },
-        {
-          "title": "断网后重连失败并重新总结",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 132577,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-断网后重连失败并重新总结-2026-12-14T07-35-10-659Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:33:01.518Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-e1a7bcbeb3a8d658170f",
-          "file": "startmeeting.test.js",
-          "line": 159,
-          "column": 1
-        },
-        {
-          "title": "重新总结断网测试",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 175396,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-重新总结断网测试-2026-12-14T07-38-06-693Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:35:14.126Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-c0e2bbcf8fc3e58ce65c",
-          "file": "startmeeting.test.js",
-          "line": 177,
-          "column": 1
-        },
-        {
-          "title": "重新总结dify网络波动测试",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 15535,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-重新总结dify网络波动测试-2026-12-14T07-38-23-130Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:38:09.545Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-f3a5f279bd33ffa48b34",
-          "file": "startmeeting.test.js",
-          "line": 186,
-          "column": 1
-        },
-        {
           "title": "重新总结听悟网络波动测试",
-          "ok": false,
+          "ok": true,
           "tags": [],
           "tests": [
             {
@@ -818,148 +86,71 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 198688,
-                  "error": {
-                    "message": "Error: locator.waitFor: Error: strict mode violation: getByRole('heading', { name: 'warning 总结失败' }) resolved to 2 elements:\n    1) <h4>…</h4> aka getByRole('heading', { name: 'warning 总结失败' }).first()\n    2) <h4>…</h4> aka getByRole('heading', { name: 'warning 总结失败' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'warning 总结失败' }) to be visible\u001b[22m\n",
-                    "stack": "Error: locator.waitFor: Error: strict mode violation: getByRole('heading', { name: 'warning 总结失败' }) resolved to 2 elements:\n    1) <h4>…</h4> aka getByRole('heading', { name: 'warning 总结失败' }).first()\n    2) <h4>…</h4> aka getByRole('heading', { name: 'warning 总结失败' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'warning 总结失败' }) to be visible\u001b[22m\n\n    at TemplateSettingsPage.refreshUntilSummaryFail (/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js:1356:30)\n    at TemplateSettingsPage.testMeetingNetworkFailureThenResummarize (/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js:1435:5)\n    at /home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/startmeeting.test.js:200:3",
-                    "location": {
-                      "file": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js",
-                      "column": 30,
-                      "line": 1356
-                    },
-                    "snippet": "\u001b[90m   at \u001b[39mpages/TemplateSettingsPage.js:1356\n\n\u001b[0m \u001b[90m 1354 |\u001b[39m     \u001b[90m// 如果超过最大尝试次数仍未出现\"总结失败\"，最后一次检查\u001b[39m\n \u001b[90m 1355 |\u001b[39m     \u001b[36mconst\u001b[39m summaryFailHeading \u001b[33m=\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'warning 总结失败'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1356 |\u001b[39m     \u001b[36mawait\u001b[39m summaryFailHeading\u001b[33m.\u001b[39mwaitFor({ state\u001b[33m:\u001b[39m \u001b[32m'visible'\u001b[39m\u001b[33m,\u001b[39m timeout\u001b[33m:\u001b[39m \u001b[35m30000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m      |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1357 |\u001b[39m     \u001b[36mawait\u001b[39m expect(summaryFailHeading)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 1358 |\u001b[39m   }\n \u001b[90m 1359 |\u001b[39m\u001b[0m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js",
-                        "column": 30,
-                        "line": 1356
-                      },
-                      "message": "Error: locator.waitFor: Error: strict mode violation: getByRole('heading', { name: 'warning 总结失败' }) resolved to 2 elements:\n    1) <h4>…</h4> aka getByRole('heading', { name: 'warning 总结失败' }).first()\n    2) <h4>…</h4> aka getByRole('heading', { name: 'warning 总结失败' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'warning 总结失败' }) to be visible\u001b[22m\n\n\n\u001b[90m   at \u001b[39mpages/TemplateSettingsPage.js:1356\n\n\u001b[0m \u001b[90m 1354 |\u001b[39m     \u001b[90m// 如果超过最大尝试次数仍未出现\"总结失败\"，最后一次检查\u001b[39m\n \u001b[90m 1355 |\u001b[39m     \u001b[36mconst\u001b[39m summaryFailHeading \u001b[33m=\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mwindow\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'warning 总结失败'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1356 |\u001b[39m     \u001b[36mawait\u001b[39m summaryFailHeading\u001b[33m.\u001b[39mwaitFor({ state\u001b[33m:\u001b[39m \u001b[32m'visible'\u001b[39m\u001b[33m,\u001b[39m timeout\u001b[33m:\u001b[39m \u001b[35m30000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m      |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 1357 |\u001b[39m     \u001b[36mawait\u001b[39m expect(summaryFailHeading)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 1358 |\u001b[39m   }\n \u001b[90m 1359 |\u001b[39m\u001b[0m\n\u001b[2m    at TemplateSettingsPage.refreshUntilSummaryFail (/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js:1356:30)\u001b[22m\n\u001b[2m    at TemplateSettingsPage.testMeetingNetworkFailureThenResummarize (/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js:1435:5)\u001b[22m\n\u001b[2m    at /home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/startmeeting.test.js:200:3\u001b[22m"
-                    }
-                  ],
+                  "status": "passed",
+                  "duration": 244681,
+                  "errors": [],
                   "stdout": [
                     {
-                      "text": "📝 Trace 已保存: test-results/trace-重新总结听悟网络波动测试-2026-12-14T07-41-40-791Z.zip\n"
+                      "text": "🚀 全局启动 Electron...\n"
                     },
                     {
-                      "text": "📸 失败截图已保存: test-results/failure-重新总结听悟网络波动测试-2026-12-14T07-41-42-044Z.png\n"
+                      "text": "firstWindow URL = \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=1.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=3s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=4.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=6s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=7.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=9s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=10.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=12s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=13.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "t=15s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
+                    },
+                    {
+                      "text": "📝 Tracing 已启动\n"
+                    },
+                    {
+                      "text": "📝 Trace 已保存: test-results/trace-重新总结听悟网络波动测试-2026-12-15T06-06-43-259Z.zip\n"
                     },
                     {
                       "text": "🔄 已重置路由到初始页面\n"
-                    },
-                    {
-                      "text": "🧹 关闭 Electron\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-14T07:38:25.104Z",
+                  "startTime": "2026-12-15T06:02:24.283Z",
                   "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/test-results/startmeeting-重新总结听悟网络波动测试/error-context.md"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/home/pc/actions-runner/_work/asr-fe-tests/asr-fe-tests/pages/TemplateSettingsPage.js",
-                    "column": 30,
-                    "line": 1356
-                  }
+                  "attachments": []
                 }
               ],
-              "status": "unexpected"
+              "status": "expected"
             }
           ],
           "id": "c42e715530ac56399083-98cc7884e3800fff1fea",
           "file": "startmeeting.test.js",
           "line": 195,
-          "column": 1
-        },
-        {
-          "title": "第一次总结网络波动",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 300000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 2,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 72338,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "🚀 全局启动 Electron...\n"
-                    },
-                    {
-                      "text": "firstWindow URL = \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=1.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=3s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=4.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=6s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=7.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=9s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=10.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=12s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=13.5s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "t=15s 窗口数=1 URLs= \"file:///home/pc/.local/share/asr-fe/resources/app.asar/dist/index.html\"\n"
-                    },
-                    {
-                      "text": "📝 Tracing 已启动\n"
-                    },
-                    {
-                      "text": "📝 Trace 已保存: test-results/trace-第一次总结网络波动-2026-12-14T07-43-11-541Z.zip\n"
-                    },
-                    {
-                      "text": "🔄 已重置路由到初始页面\n"
-                    }
-                  ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-14T07:41:45.530Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "c42e715530ac56399083-923cdff7c62680f1d252",
-          "file": "startmeeting.test.js",
-          "line": 204,
           "column": 1
         }
       ]
@@ -967,11 +158,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-14T07:22:43.056Z",
-    "duration": 1232163.874,
-    "expected": 7,
+    "startTime": "2026-12-15T06:02:23.761Z",
+    "duration": 271863.747,
+    "expected": 1,
     "skipped": 0,
-    "unexpected": 2,
+    "unexpected": 0,
     "flaky": 0
   }
 }

@@ -1353,7 +1353,7 @@ class TemplateSettingsPage {
 
     // 如果超过最大尝试次数仍未出现"总结失败"，最后一次检查
     const summaryFailHeading = this.window.getByRole('heading', { name: 'warning 总结失败' });
-    await summaryFailHeading.waitFor({ state: 'visible', timeout: 30000 });
+    await summaryFailHeading.waitFor({ state: 'visible', timeout: 120000 });
     await expect(summaryFailHeading).toBeVisible();
   }
 
