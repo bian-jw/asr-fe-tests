@@ -12,7 +12,7 @@ jobs:
       matrix:
         runner:
           # - asr-x86-01
-          - asr-x86-02
+          - asr-x86-03
 
     steps:
       - name: 检出代码
